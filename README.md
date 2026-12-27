@@ -16,7 +16,7 @@ PHP 8.4, Composer 2, Node 22.12 o posterior y MariaDB o MySQL.
    npm install
    cp .env.example .env    # completa DB_PASSWORD
    php artisan key:generate
-   php artisan migrate
+   php artisan migrate --seed    # tablas, roles y contenido inicial
    npm run build
    ```
 

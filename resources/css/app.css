@@ -1,5 +1,6 @@
 @import 'tailwindcss';
 @import '@fontsource-variable/archivo/wdth.css';
+@import './sitio.css' layer(components);
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 
@@ -14,26 +15,4 @@
     --color-gris: #AEB0B3;
 
     --ease-salida: cubic-bezier(.2, .7, .2, 1);
-}
-
-@layer base {
-    h1, h2 {
-        font-stretch: 118%;
-        font-weight: 650;
-        letter-spacing: -.025em;
-        line-height: 1.04;
-        text-wrap: balance;
-    }
-
-    :focus-visible {
-        outline: 3px solid currentColor;
-        outline-offset: 3px;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
-        transition-duration: .01ms !important;
-        animation-duration: .01ms !important;
-    }
 }
