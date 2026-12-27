@@ -1,5 +1,5 @@
 <x-web-layout :titulo="$page->seo_title" :descripcion="$page->seo_description">
-    <section class="pagina">
+    <section class="pagina con-lineas"><x-lineas />
         <div class="ancho"><h1>{{ $page->title }}</h1><p class="entrada suave">{{ $page->intro }}</p></div>
     </section>
     <div class="suelo"></div>

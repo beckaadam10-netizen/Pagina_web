@@ -34,9 +34,9 @@ class PaginasTest extends TestCase
     public static function paginas(): array
     {
         return [
-            ['/', 'Sistemas que ordenan el trabajo de tu empresa'],
+            ['/', 'Inventario y almacén'],
             ['/nosotros', 'Quien lo desarrolla también lo administra'],
-            ['/productos', 'Metaline Legal'],
+            ['/productos', 'Lo hacemos a tu medida'],
             ['/productos/metaline-legal', 'gestión y seguimiento de procesos, clientes, gastos y cobros'],
             ['/servicios', 'Respaldos y recuperación'],
             ['/planes', 'Metaline Legal'],

@@ -150,3 +150,46 @@ function confirmar(form, mensaje) {
     form.replaceWith(aviso);
     aviso.focus();
 }
+
+// Pausa las animaciones continuas que no están a la vista
+const enVista = new IntersectionObserver((entradas) => {
+    entradas.forEach((e) => e.target.classList.toggle('en-vista', e.isIntersecting));
+});
+$$('.pieza, .con-lineas, .cinta').forEach((el) => enVista.observe(el));
+
+// Portada: la laptop va cambiando de sistema
+const vistas = $$('.vista');
+const fichas = $$('.fichas button');
+const pausa = $('.pausa');
+if (vistas.length) {
+    const portada = $('.portada');
+    let actual = 0;
+    let detenido = sinMovimiento;
+    const mostrar = (i) => {
+        if (i === actual) return;
+        vistas.forEach((v, n) => v.classList.toggle('sale', n === actual));
+        vistas[actual].classList.remove('actual');
+        void vistas[i].offsetWidth;
+        vistas[i].classList.remove('sale');
+        vistas[i].classList.add('actual');
+        fichas.forEach((f, n) => f.setAttribute('aria-pressed', n === i));
+        actual = i;
+    };
+    const ponerPausa = (si) => {
+        detenido = si;
+        document.documentElement.classList.toggle('quieto', si);
+        pausa.setAttribute('aria-pressed', si);
+        pausa.textContent = si ? 'Reanudar movimiento' : 'Pausar movimiento';
+    };
+    fichas.forEach((f, i) => f.addEventListener('click', () => {
+        mostrar(i);
+        ultimo = Date.now();
+    }));
+    pausa.addEventListener('click', () => ponerPausa(!detenido));
+    let ultimo = Date.now();
+    setInterval(() => {
+        if (detenido || document.hidden || !portada.classList.contains('en-vista') || Date.now() - ultimo < 4200) return;
+        ultimo = Date.now();
+        mostrar((actual + 1) % vistas.length);
+    }, 300);
+}

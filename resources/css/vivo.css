@@ -1,0 +1,146 @@
+/* Color y movimiento */
+.tono-rubi { --tono: var(--color-rubi); --sobre: #fff; }
+.tono-coral { --tono: var(--color-coral); --sobre: var(--color-noche); }
+.tono-ambar { --tono: var(--color-ambar); --sobre: var(--color-noche); }
+.tono-turquesa { --tono: var(--color-turquesa); --sobre: var(--color-noche); }
+.tono-violeta { --tono: var(--color-violeta); --sobre: #fff; }
+
+.boton { background: var(--color-coral); color: var(--color-noche); }
+.boton:hover { background: var(--color-ambar); transform: translateY(-2px); }
+.boton.linea:hover { background: #fff; }
+.claro .boton { background: var(--color-rubi); }
+.claro .boton:hover { background: var(--color-vino-claro); }
+.menu a:not(.boton) { background-image: linear-gradient(var(--color-coral), var(--color-coral)); }
+.suelo, .pie { border-color: var(--color-coral); }
+.suelo { height: 4px; background: linear-gradient(90deg, var(--color-rubi), var(--color-coral), var(--color-ambar), var(--color-turquesa), var(--color-violeta)); }
+.encabezado { display: grid; gap: 1.25rem; margin-bottom: clamp(2.5rem, 5vw, 4rem); }
+.encabezado h2 { max-width: 20ch; }
+
+/* Líneas de la marca */
+.con-lineas { position: relative; isolation: isolate; overflow: clip; background: linear-gradient(115deg, var(--color-noche) 20%, var(--color-vino) 55%, var(--color-vino-claro)); }
+.con-lineas .suave { color: #dcd3d6; }
+.lineas { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; z-index: -1; }
+.lineas path { stroke-width: 5; stroke-linecap: round; stroke-dasharray: .34 .16; }
+.cierre { background: var(--color-rubi); }
+.cierre .boton { background: #fff; color: var(--color-vino); }
+.cierre .boton:hover { background: var(--color-ambar); }
+.cierre .boton.linea { background: var(--color-rubi); color: #fff; border-color: #fff; }
+.cierre .boton.linea:hover { background: var(--color-vino); }
+
+/* Portada */
+.palabras span { display: inline-block; }
+.viva { position: relative; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 4px; background: var(--color-vino); container-type: inline-size; }
+.vista { position: absolute; inset: 0; display: grid; grid-template-columns: 17% 1fr; background: var(--tono); color: var(--sobre); clip-path: inset(0 0 0 100%); visibility: hidden; transition: clip-path .8s var(--ease-salida), visibility 0s .8s; }
+.vista.sale { clip-path: inset(0); visibility: visible; transition: none; z-index: 1; }
+.vista.actual { clip-path: inset(0); visibility: visible; z-index: 2; transition: clip-path .8s var(--ease-salida); }
+.vista-lado { background: var(--color-noche); padding: 28% 26%; display: grid; gap: 7%; align-content: start; }
+.vista-lado i { height: 2.6cqw; border-radius: 3px; background: #fff; opacity: .3; }
+.vista-lado i:first-child { opacity: 1; background: var(--tono); }
+.vista-centro { display: flex; flex-direction: column; padding: 5% 6%; min-width: 0; min-height: 0; }
+.vista-centro b { font-size: max(13px, 5cqw); font-stretch: 115%; line-height: 1.2; }
+.vista-centro .escena { flex: 1; min-height: 0; width: 82%; margin: auto; }
+.mandos { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; padding-block: 1.1rem 1.4rem; }
+.portada .mandos { display: flex; align-items: center; }
+.fichas { display: flex; flex-wrap: wrap; gap: .5rem; }
+.fichas button, .pausa { min-height: 2.5rem; padding: .35rem .95rem; border: 1.5px solid var(--tono, var(--color-gris)); border-radius: 99px; background: var(--color-noche); font-size: .97rem; cursor: pointer; transition: background-color .3s, color .3s; }
+.fichas button:hover, .fichas button[aria-pressed="true"] { background: var(--tono); color: var(--sobre); }
+.pausa { display: none; border-radius: 4px; }
+.js .pausa { display: block; }
+
+/* Cinta */
+.cinta { overflow: hidden; background: var(--color-coral); color: var(--color-noche); }
+.cinta-fila { display: flex; width: max-content; }
+.cinta-fila > div { display: flex; }
+.cinta-fila span { padding: 1.1rem 1.6rem; font-size: clamp(1.3rem, 2.4vw, 2rem); font-weight: 700; font-stretch: 118%; white-space: nowrap; }
+.cinta-fila span:nth-child(even) { color: #fff; background: var(--color-rubi); }
+
+/* Mosaico de sistemas a medida */
+.mosaico { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1.1rem; }
+.pieza { grid-column: span 2; display: flex; flex-direction: column; justify-content: space-between; gap: 1.5rem; min-height: 23rem; padding: 1.75rem; border-radius: 10px; background: var(--tono); color: var(--sobre); text-decoration: none; overflow: hidden; }
+.pieza:first-child, .pieza-otra { grid-column: span 4; }
+.pieza .escena { width: 100%; height: 11rem; transition: transform .6s var(--ease-salida); }
+.pieza:hover .escena { transform: scale(1.08); }
+.pieza h3 { font-size: clamp(1.35rem, 2vw, 1.75rem); font-stretch: 112%; line-height: 1.15; }
+.pieza p { margin-top: .45rem; max-width: 34ch; }
+.pieza-otra { background: var(--color-vino); color: #fff; justify-content: flex-end; align-items: flex-start; }
+.pieza-otra h3 { font-size: clamp(1.9rem, 3.4vw, 3rem); }
+.claro .pieza-otra .boton { background: var(--color-coral); color: var(--color-noche); }
+.claro .pieza-otra:hover .boton { background: var(--color-ambar); }
+
+/* Resto de secciones */
+.titulo-producto { font-size: clamp(1.7rem, 3vw, 2.5rem); font-stretch: 118%; line-height: 1.1; }
+.producto-fila + .producto-fila { margin-top: clamp(3rem, 7vw, 6rem); }
+.ambar { background: var(--color-ambar); color: var(--color-noche); }
+.ambar .suave { color: var(--color-noche); }
+.ambar .fases::before { background: var(--color-noche); }
+.fases li::before { background: var(--color-noche); transition: background-color .3s, transform .4s var(--ease-salida); }
+.fases li:hover::before { background: var(--color-rubi); transform: scale(1.18); }
+.capa path { stroke: var(--c); }
+.capa.activa path { fill: var(--c); }
+.modulos button { border-color: var(--color-rubi); }
+.modulos button[aria-selected="true"] { border-color: var(--color-coral); }
+.desplegable summary { transition: color .2s, padding-left .3s var(--ease-salida); }
+.desplegable summary:hover, .desplegable[open] summary { color: var(--color-coral); padding-left: .5rem; }
+.comparacion thead th { border-top: 6px solid var(--color-rubi); padding-top: 1.1rem; }
+.comparacion thead th:last-child { border-color: var(--color-turquesa); }
+.lista ::marker { color: var(--color-rubi); }
+.grupo:nth-child(4n+1) > h2 { border-left: 8px solid var(--color-coral); }
+.grupo:nth-child(4n+2) > h2 { border-left: 8px solid var(--color-ambar); }
+.grupo:nth-child(4n+3) > h2 { border-left: 8px solid var(--color-turquesa); }
+.grupo:nth-child(4n) > h2 { border-left: 8px solid var(--color-violeta); }
+.grupo > h2 { padding-left: 1rem; }
+
+/* Movimiento continuo: solo cuando se ve y si la persona lo admite */
+@media (prefers-reduced-motion: no-preference) {
+    .js .palabras span { animation: palabra .8s calc(var(--i) * 80ms) var(--ease-salida) both; }
+    .lineas path { animation: fluir calc(16s + var(--i) * 4s) linear infinite; }
+    .cinta-fila { animation: cinta 45s linear infinite; }
+    .cinta:hover .cinta-fila { animation-play-state: paused; }
+    .js [data-ver="crece"] { transform: translateY(40px) scale(.94); transition-delay: calc(var(--i, 0) * 110ms); }
+    .escena :is(.cae, .enciende, .crece, .traza, .late, .viaja, .habla) { animation: 5s calc(var(--i, 0) * 130ms) var(--ease-salida) infinite both; transform-box: fill-box; }
+    .escena .cae { animation-name: cae; }
+    .escena .enciende { animation-name: enciende; }
+    .escena .crece { animation-name: crece; transform-origin: 50% 100%; }
+    .escena .traza { stroke-dasharray: 1; animation-name: traza; }
+    .escena .late { animation-name: late; transform-origin: 50% 50%; }
+    .escena .habla { animation-name: habla; transform-origin: 0 100%; }
+    .escena .viaja { transform-box: view-box; offset-path: path('M40 140C90 140 80 50 140 50S190 130 230 120 260 50 284 40'); animation-name: viaja; }
+    .js .pieza:not(.en-vista) .escena *, .js .vista:not(.actual) .escena *, .js .con-lineas:not(.en-vista) .lineas path, .js .cinta:not(.en-vista) .cinta-fila,
+    .quieto .escena *, .quieto .lineas path, .quieto .cinta-fila { animation-play-state: paused !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .escena .viaja { display: none; }
+    .js .pausa { display: none; }
+}
+@keyframes palabra { from { opacity: 0; transform: translateY(.6em) rotate(3deg); } }
+@keyframes fluir { to { stroke-dashoffset: -1; } }
+@keyframes cinta { to { transform: translateX(-50%); } }
+@keyframes cae { 0% { opacity: 0; transform: translateY(-50px); } 14%, 88% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+@keyframes enciende { 0% { opacity: 0; transform: scale(.6); } 12%, 85% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+@keyframes crece { 0% { transform: scaleY(0); } 18%, 88% { transform: none; } 100% { transform: scaleY(0); } }
+@keyframes traza { 0% { stroke-dashoffset: 1; } 45%, 88% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes late { 0%, 30%, 100% { transform: none; } 12% { transform: scale(1.16); } }
+@keyframes habla { 0% { opacity: 0; transform: scale(.7); } 12%, 90% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+@keyframes viaja { 0% { offset-distance: 0%; } 45%, 100% { offset-distance: 100%; } }
+
+@media (max-width: 960px) {
+    .mosaico { grid-template-columns: 1fr 1fr; }
+    .pieza { grid-column: auto; }
+    .pieza:first-child, .pieza-otra { grid-column: 1 / -1; }
+}
+@media (max-width: 620px) {
+    .mosaico { grid-template-columns: minmax(0, 1fr); }
+    .pieza { min-height: 0; }
+    .pieza-otra { padding-block: 2.5rem; }
+    .fichas button { font-size: .92rem; padding-inline: .75rem; }
+    .lineas { opacity: .45; }
+    .comparacion thead th { border: 0; }
+}
+
+/* Las líneas ocupan solo las zonas sin texto, para que todo se lea bien */
+.portada .lineas, .pagina .lineas { mask-image: linear-gradient(90deg, transparent 47%, #000 62%); }
+.pagina .capa text { stroke: var(--color-vino); stroke-width: 7px; paint-order: stroke; }
+@media (max-width: 860px) {
+    .portada .lineas { mask-image: linear-gradient(transparent 48%, #000 62%, #000 80%, transparent 86%); }
+    .pagina .lineas { mask-image: none; opacity: .16; }
+}

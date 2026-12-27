@@ -1,5 +1,5 @@
 <x-web-layout titulo="Servicios" descripcion="Desarrollo a medida, hosting administrado, servidores, bases de datos, respaldos, seguridad y soporte para sistemas empresariales.">
-    <section class="pagina">
+    <section class="pagina con-lineas"><x-lineas />
         <div class="ancho nosotros">
             <div><h1>Tu sistema y todo lo que lo sostiene</h1><p class="entrada suave">Puedes contratar un solo servicio o dejarnos todas las capas a cargo.</p></div>
             <x-capas :categories="$services->pluck('category')->filter()->unique('id')->sortBy('position')" />

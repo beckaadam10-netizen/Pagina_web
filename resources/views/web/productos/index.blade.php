@@ -1,5 +1,5 @@
 <x-web-layout titulo="Productos" descripcion="Sistemas empresariales listos para usar por suscripción, con hosting, soporte y actualizaciones.">
-    <section class="pagina">
+    <section class="pagina con-lineas"><x-lineas />
         <div class="ancho"><h1>Sistemas listos para usar</h1><p class="entrada suave">Los usas por suscripción. Nosotros nos ocupamos de la instalación, el hosting, el soporte y las actualizaciones.</p></div>
     </section>
     <div class="suelo"></div>
@@ -21,10 +21,6 @@
     @empty
         <section class="bloque"><p class="ancho entrada">Todavía no hay productos publicados. Cuéntanos qué necesitas y te proponemos una solución.</p></section>
     @endforelse
-    <section class="claro bloque">
-        <div class="ancho dos">
-            <div><h2>¿Ninguno encaja con tu empresa?</h2></div>
-            <div><p class="entrada">Lo construimos a tu medida. Cuéntanos cómo trabajas y te presentamos una cotización.</p><div class="acciones" style="margin-top:1.75rem"><a class="boton" href="{{ route('cotizacion') }}" data-cotizar>Solicitar cotización</a></div></div>
-        </div>
-    </section>
+    @if ($sistemas)<x-a-medida :sistemas="$sistemas" titulo="¿Ninguno encaja? Lo hacemos a tu medida" />@endif
+    <x-cierre />
 </x-web-layout>

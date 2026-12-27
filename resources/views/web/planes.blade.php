@@ -1,5 +1,5 @@
 <x-web-layout titulo="Planes" descripcion="Planes por suscripción de los sistemas de METALINE.DEV, con hosting, soporte y actualizaciones.">
-    <section class="pagina">
+    <section class="pagina con-lineas"><x-lineas />
         <div class="ancho"><h1>Paga por lo que tu empresa usa</h1><p class="entrada suave">Cada producto tiene planes según las funciones y la cantidad de usuarios que necesitas.</p></div>
     </section>
     <div class="suelo"></div>

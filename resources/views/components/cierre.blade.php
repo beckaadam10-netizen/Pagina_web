@@ -1,5 +1,5 @@
 @props(['titulo' => 'Cuéntanos qué necesita tu empresa'])
-<section class="vino bloque cierre">
+<section class="bloque cierre">
     <div class="ancho">
         <h2 data-ver="sube">{{ $titulo }}</h2>
         <div class="acciones">

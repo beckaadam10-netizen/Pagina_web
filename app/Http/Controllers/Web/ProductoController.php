@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Web;
 
 use App\Http\Controllers\Controller;
+use App\Models\Page;
 use App\Models\Product;
 use Illuminate\Contracts\View\View;
 
@@ -12,6 +13,7 @@ class ProductoController extends Controller
     {
         return view('web.productos.index', [
             'products' => Product::published()->with(['features', 'media'])->orderBy('position')->get(),
+            'sistemas' => Page::published()->where('slug', 'inicio')->first()?->sections,
         ]);
     }
 

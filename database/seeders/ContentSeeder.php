@@ -42,10 +42,19 @@ class ContentSeeder extends Seeder
     private function pages(): void
     {
         Page::firstOrCreate(['slug' => 'inicio'], [
-            'title' => 'Sistemas que ordenan el trabajo de tu empresa',
-            'intro' => 'Usa uno de nuestros sistemas por suscripción o pídenos uno a tu medida. Nosotros lo desarrollamos, lo alojamos y lo mantenemos funcionando.',
+            'title' => 'Creamos el sistema que tu empresa necesita',
+            'intro' => 'Inventario, ventas, citas, personal o lo que uses cada día: lo desarrollamos a tu medida. Y si buscas algo listo, tienes nuestros productos por suscripción.',
+            // Ejemplos de sistemas a medida que se muestran en la portada y en Productos.
+            'sections' => [
+                ['title' => 'Inventario y almacén', 'text' => 'Qué tienes, qué entra, qué sale y qué hay que reponer.', 'scene' => 'inventario', 'color' => 'coral'],
+                ['title' => 'Citas y reservas', 'text' => 'Una agenda clara para tu equipo y tus clientes.', 'scene' => 'citas', 'color' => 'turquesa'],
+                ['title' => 'Ventas y caja', 'text' => 'Registra cada venta y mira cómo va el negocio.', 'scene' => 'ventas', 'color' => 'violeta'],
+                ['title' => 'Personal y tareas', 'text' => 'Quién hace qué, y en qué va cada tarea.', 'scene' => 'personal', 'color' => 'ambar'],
+                ['title' => 'Rutas y entregas', 'text' => 'Sigue cada pedido hasta que llega.', 'scene' => 'rutas', 'color' => 'rubi'],
+                ['title' => 'Atención al cliente', 'text' => 'Consultas y respuestas en un solo lugar.', 'scene' => 'atencion', 'color' => 'turquesa'],
+            ],
             'status' => PublicationStatus::Published,
-            'seo_title' => 'Sistemas empresariales por suscripción y a medida',
+            'seo_title' => 'Sistemas a medida para empresas',
             'seo_description' => 'Desarrollamos y administramos sistemas empresariales, por suscripción o hechos a medida, con hosting, soporte y mantenimiento.',
         ]);
 

@@ -1,21 +1,51 @@
 <x-web-layout :titulo="$page->seo_title" :descripcion="$page->seo_description">
-    @php($destacado = $products->first())
-    <section class="portada">
+    @php($sistemas = $page->sections ?? [])
+    <section class="portada con-lineas">
+        <x-lineas />
         <div class="ancho">
             <div class="portada-texto">
-                <h1>{{ $page->title }}</h1>
-                <p class="entrada suave">{{ $page->intro }}</p>
+                <h1 class="palabras">@foreach (explode(' ', $page->title) as $palabra)<span style="--i:{{ $loop->index }}">{{ $palabra }}</span> @endforeach</h1>
+                <p class="entrada">{{ $page->intro }}</p>
                 <div class="acciones">
-                    <a class="boton" href="{{ route('productos') }}">Conocer nuestros productos</a>
-                    <a class="boton linea" href="{{ route('cotizacion') }}" data-cotizar>Solicitar cotización</a>
+                    <a class="boton" href="{{ route('cotizacion') }}" data-cotizar>Solicitar cotización</a>
+                    <a class="boton linea" href="{{ route('productos') }}">Conocer nuestros productos</a>
                 </div>
             </div>
-            @if ($destacado)<x-laptop :product="$destacado" />@endif
+            @if ($sistemas)<x-laptop-viva :sistemas="$sistemas" />@endif
         </div>
         <div class="suelo"></div>
-        @if ($destacado && ! $destacado->mainImage())<p class="ancho nota-imagen">Vista ilustrativa de {{ $destacado->name }}.</p>@endif
+        <div class="ancho mandos">
+            <div class="fichas" role="group" aria-label="Elegir ejemplo de sistema">
+                @foreach ($sistemas as $sistema)<button type="button" class="tono-{{ $sistema['color'] }}" aria-pressed="{{ $loop->first ? 'true' : 'false' }}">{{ $sistema['title'] }}</button>@endforeach
+            </div>
+            <button type="button" class="pausa" aria-pressed="false">Pausar movimiento</button>
+        </div>
     </section>
 
+    <x-cinta />
+
+    @if ($sistemas)<x-a-medida :sistemas="$sistemas" />@endif
+
+    @if ($products->isNotEmpty())
+        <section class="vino bloque">
+            <div class="ancho">
+                <div class="encabezado" data-ver="sube"><h2>¿Prefieres uno ya listo?</h2><p class="entrada suave">También tenemos productos propios que usas por suscripción, con hosting, soporte y actualizaciones.</p></div>
+                @foreach ($products as $product)
+                    <div class="producto producto-fila">
+                        <div class="producto-texto" data-ver="izquierda">
+                            <h3 class="titulo-producto">{{ $product->name }}</h3>
+                            <p class="entrada">{{ $product->summary }}</p>
+                            <div class="acciones">
+                                <a class="boton" href="{{ route('productos.show', $product->slug) }}">Ver detalles</a>
+                                <a class="boton linea" href="{{ route('demostracion', ['producto' => $product->slug]) }}">Solicitar demostración</a>
+                            </div>
+                        </div>
+                        <x-producto-visual :product="$product" />
+                    </div>
+                @endforeach
+            </div>
+        </section>
+    @endif
     <section class="claro bloque">
         <div class="ancho formas">
             <h2 data-ver="sube">Dos formas de tener tu sistema</h2>
@@ -36,23 +66,6 @@
         </div>
     </section>
 
-    @foreach ($products as $product)
-        <section class="vino bloque">
-            <div class="ancho producto">
-                <div class="producto-texto" data-ver="izquierda">
-                    <h2>{{ $product->name }}</h2>
-                    <p class="entrada">{{ $product->summary }}</p>
-                    <x-modulos :product="$product" />
-                    <div class="acciones">
-                        <a class="boton" href="{{ route('productos.show', $product->slug) }}">Ver detalles</a>
-                        <a class="boton linea" href="{{ route('demostracion', ['producto' => $product->slug]) }}">Solicitar demostración</a>
-                    </div>
-                </div>
-                <x-producto-visual :product="$product" />
-            </div>
-        </section>
-    @endforeach
-
     @if ($services->isNotEmpty())
         <section class="bloque">
             <div class="ancho">
@@ -72,7 +85,7 @@
         </section>
     @endif
 
-    <section class="claro bloque" style="overflow:clip">
+    <section class="ambar bloque" style="overflow:clip">
         <div class="ancho">
             <h2 data-ver="sube">De tu necesidad a un sistema en marcha</h2>
             <ol class="fases">
