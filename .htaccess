@@ -1,0 +1,11 @@
+# La aplicación se abre con `php artisan serve`; su carpeta pública es public/.
+# Desde Apache solo se permiten las maquetas: así no se exponen .env, .git ni el código.
+Options -Indexes
+RewriteEngine On
+RewriteRule ^(?!diseno/) - [F,L]
+
+# public/ tiene su propio .htaccess, que anula la regla anterior. Esta la cubre también
+# y solo actúa en la ruta local de XAMPP.
+<If "%{REQUEST_URI} =~ m#^/METALINE\.DEV/Pagin_Wev_Metaline/(?!diseno/)#i">
+    Require all denied
+</If>

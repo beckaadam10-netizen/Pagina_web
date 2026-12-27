@@ -1,0 +1,39 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/archivo/wdth.css';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+
+/* Identidad visual de METALINE.DEV. Referencia aprobada: diseno/ */
+@theme {
+    --font-sans: 'Archivo Variable', 'Segoe UI', sans-serif;
+
+    --color-vino: #2B000B;
+    --color-vino-claro: #6A0D25;
+    --color-noche: #16070B;
+    --color-carbon: #333333;
+    --color-gris: #AEB0B3;
+
+    --ease-salida: cubic-bezier(.2, .7, .2, 1);
+}
+
+@layer base {
+    h1, h2 {
+        font-stretch: 118%;
+        font-weight: 650;
+        letter-spacing: -.025em;
+        line-height: 1.04;
+        text-wrap: balance;
+    }
+
+    :focus-visible {
+        outline: 3px solid currentColor;
+        outline-offset: 3px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+    }
+}
