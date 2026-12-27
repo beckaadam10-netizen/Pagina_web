@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>METALINE.DEV | Sistemas empresariales por suscripción y a medida</title>
+  <meta name="description" content="Desarrollamos y administramos sistemas empresariales, por suscripción o hechos a medida.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
+  <link rel="stylesheet" href="css/estilos.css">
+  <script>document.documentElement.classList.add('js')</script>
+  <script src="js/maqueta.js" defer></script>
+</head>
+<body>
+<a class="saltar" href="#contenido">Ir al contenido</a>
+
+<header class="cabecera">
+  <div class="ancho">
+    <a class="marca" href="index.html">METALINE.DEV</a>
+    <button class="abrir-menu" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
+    <nav class="menu" id="menu" aria-label="Principal">
+      <a href="index.html" aria-current="page">Inicio</a>
+      <a href="#nosotros">Nosotros</a>
+      <a href="#productos">Productos</a>
+      <a href="#servicios">Servicios</a>
+      <a href="producto.html#planes">Planes</a>
+      <a href="#contacto">Contacto</a>
+      <a class="boton" href="producto.html#demostracion">Solicitar demostración</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+  <section class="portada">
+    <div class="ancho">
+      <div class="portada-texto">
+        <h1>Sistemas que ordenan el trabajo de tu empresa</h1>
+        <p class="entrada suave">Usa uno de nuestros sistemas por suscripción o pídenos uno a tu medida. Nosotros lo desarrollamos, lo alojamos y lo mantenemos funcionando.</p>
+        <div class="acciones">
+          <a class="boton" href="#productos">Conocer nuestros productos</a>
+          <a class="boton linea" href="#cotizar" data-cotizar>Solicitar cotización</a>
+        </div>
+      </div>
+      <div class="laptop" role="img" aria-label="Laptop con una vista ilustrativa de Metaline Legal: procesos, clientes, gastos y cobros">
+        <div class="tapa">
+          <div class="pantalla" data-modulo="procesos">
+            <div class="p-lado"><b>Metaline Legal</b><span class="m-procesos">Procesos</span><span class="m-clientes">Clientes</span><span class="m-gastos">Gastos</span><span class="m-cobros">Cobros</span></div>
+            <div class="p-centro"><div class="p-titulo">Procesos</div>
+              <div class="p-filas"><i><u></u><s style="--w:85%"></s></i><i><u></u><s style="--w:55%"></s></i><i><u></u><s style="--w:70%"></s></i><i><u></u><s style="--w:35%"></s></i><i><u></u><s style="--w:92%"></s></i><i><u></u><s style="--w:48%"></s></i></div>
+            </div>
+          </div>
+        </div>
+        <div class="base"></div>
+      </div>
+    </div>
+    <div class="suelo"></div>
+    <p class="ancho nota-imagen">Vista ilustrativa de Metaline Legal. Se reemplazará por una captura real.</p>
+  </section>
+
+  <section class="claro bloque">
+    <div class="ancho formas">
+      <h2 data-ver="sube">Dos formas de tener tu sistema</h2>
+      <table class="comparacion" data-ver="sube">
+        <colgroup><col><col><col></colgroup>
+        <thead><tr><td></td><th scope="col">Por suscripción</th><th scope="col">Hecho a medida</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Te conviene si</th><td data-forma="Por suscripción">Uno de nuestros productos ya resuelve lo que necesitas.</td><td data-forma="Hecho a medida">Tu empresa trabaja de una forma que un sistema existente no cubre.</td></tr>
+          <tr><th scope="row">Cómo empieza</th><td data-forma="Por suscripción">Ves una demostración y eliges un plan.</td><td data-forma="Hecho a medida">Analizamos tus necesidades y te presentamos una cotización.</td></tr>
+          <tr><th scope="row">Qué hacemos</th><td data-forma="Por suscripción">Instalación, hosting, soporte y actualizaciones.</td><td data-forma="Hecho a medida">Diseño, desarrollo, implementación y mantenimiento.</td></tr>
+        </tbody>
+        <tfoot><tr><td></td><td><a class="boton" href="#productos">Ver productos</a></td><td><a class="boton" href="#cotizar" data-cotizar>Solicitar cotización</a></td></tr></tfoot>
+      </table>
+    </div>
+  </section>
+
+  <section class="vino bloque" id="productos">
+    <div class="ancho producto">
+      <div class="producto-texto" data-ver="izquierda">
+        <h2>Metaline Legal</h2>
+        <p class="entrada">Procesos, clientes, gastos y cobros en un solo sistema.</p>
+        <div class="modulos" role="tablist" aria-label="Módulos de Metaline Legal" aria-orientation="vertical">
+          <button type="button" role="tab" id="t-procesos" aria-controls="pantalla-modulos" aria-selected="true" data-modulo="procesos"><strong>Procesos</strong>Gestiónalos y sigue su avance.</button>
+          <button type="button" role="tab" id="t-clientes" aria-controls="pantalla-modulos" aria-selected="false" tabindex="-1" data-modulo="clientes"><strong>Clientes</strong>Gestiónalos desde el mismo sistema.</button>
+          <button type="button" role="tab" id="t-gastos" aria-controls="pantalla-modulos" aria-selected="false" tabindex="-1" data-modulo="gastos"><strong>Gastos</strong>Registra lo que se va gastando.</button>
+          <button type="button" role="tab" id="t-cobros" aria-controls="pantalla-modulos" aria-selected="false" tabindex="-1" data-modulo="cobros"><strong>Cobros</strong>Haz seguimiento de lo que se cobra.</button>
+        </div>
+        <div class="acciones">
+          <a class="boton" href="producto.html">Ver detalles</a>
+          <a class="boton linea" href="producto.html#demostracion">Solicitar demostración</a>
+        </div>
+      </div>
+      <figure data-ver="derecha">
+        <div class="marco">
+          <div class="pantalla" id="pantalla-modulos" role="tabpanel" aria-labelledby="t-procesos" data-modulo="procesos">
+            <div class="p-lado" aria-hidden="true"><b>Metaline Legal</b><span class="m-procesos">Procesos</span><span class="m-clientes">Clientes</span><span class="m-gastos">Gastos</span><span class="m-cobros">Cobros</span></div>
+            <div class="p-centro"><div class="p-titulo">Procesos</div>
+              <div class="p-filas" aria-hidden="true"><i><u></u><s style="--w:85%"></s></i><i><u></u><s style="--w:55%"></s></i><i><u></u><s style="--w:70%"></s></i><i><u></u><s style="--w:35%"></s></i><i><u></u><s style="--w:92%"></s></i><i><u></u><s style="--w:48%"></s></i></div>
+            </div>
+          </div>
+        </div>
+        <figcaption class="nota-imagen">Vista ilustrativa, pendiente de capturas reales.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="bloque" id="servicios">
+    <div class="ancho">
+      <h2 data-ver="sube">También nos ocupamos de lo que no se ve</h2>
+      <div class="servicios">
+        <div class="capas" data-ver="izquierda">
+          <svg viewBox="0 0 620 420" role="img" aria-label="Capas que sostienen un sistema: tu sistema, base de datos, servidor y nube, protección y respaldo">
+            <g class="capa" id="capa-proteccion"><path d="M190 270 350 330 350 346 190 406 30 346 30 330Z"/><path d="M190 270 350 330 190 390 30 330Z"/><text x="372" y="343">Protección y respaldo</text></g>
+            <g class="capa" id="capa-servidor"><path d="M190 190 350 250 350 266 190 326 30 266 30 250Z"/><path d="M190 190 350 250 190 310 30 250Z"/><text x="372" y="263">Servidor y nube</text></g>
+            <g class="capa" id="capa-datos"><path d="M190 110 350 170 350 186 190 246 30 186 30 170Z"/><path d="M190 110 350 170 190 230 30 170Z"/><text x="372" y="183">Base de datos</text></g>
+            <g class="capa activa" id="capa-sistema"><path d="M190 30 350 90 350 106 190 166 30 106 30 90Z"/><path d="M190 30 350 90 190 150 30 90Z"/><text x="372" y="103">Tu sistema</text></g>
+          </svg>
+        </div>
+        <div data-ver="derecha">
+          <details class="desplegable" name="servicio" data-capa="capa-sistema" open><summary>Desarrollo de sistemas a medida</summary><div class="suave"><p>Analizamos cómo trabaja tu empresa y construimos la aplicación web que necesita.</p><a href="#cotizar" data-cotizar>Cotizar desarrollo a medida</a></div></details>
+          <details class="desplegable" name="servicio" data-capa="capa-sistema"><summary>Mantenimiento de sistemas</summary><div class="suave"><p>Corregimos, actualizamos y ajustamos tu sistema después de la entrega.</p><a href="#cotizar" data-cotizar>Cotizar mantenimiento</a></div></details>
+          <details class="desplegable" name="servicio" data-capa="capa-sistema"><summary>Soporte técnico</summary><div class="suave"><p>Atendemos las dudas y los problemas de quienes usan el sistema.</p><a href="#cotizar" data-cotizar>Cotizar soporte</a></div></details>
+          <details class="desplegable" name="servicio" data-capa="capa-datos"><summary>Administración de bases de datos</summary><div class="suave"><p>Cuidamos el orden, el rendimiento y el acceso a tu información.</p><a href="#cotizar" data-cotizar>Cotizar bases de datos</a></div></details>
+          <details class="desplegable" name="servicio" data-capa="capa-servidor"><summary>Hosting administrado</summary><div class="suave"><p>Alojamos tu sistema y gestionamos su dominio, sin que tengas que encargarte de la parte técnica.</p><a href="#cotizar" data-cotizar>Cotizar hosting</a></div></details>
+          <details class="desplegable" name="servicio" data-capa="capa-servidor"><summary>Infraestructura cloud</summary><div class="suave"><p>Preparamos en la nube los recursos que tu sistema necesita.</p><a href="#cotizar" data-cotizar>Cotizar infraestructura</a></div></details>
+          <details class="desplegable" name="servicio" data-capa="capa-servidor"><summary>Administración de servidores</summary><div class="suave"><p>Configuramos, actualizamos y mantenemos tus servidores.</p><a href="#cotizar" data-cotizar>Cotizar servidores</a></div></details>
+          <details class="desplegable" name="servicio" data-capa="capa-proteccion"><summary>Respaldos y recuperación</summary><div class="suave"><p>Guardamos copias de tu información para poder recuperarla si algo falla.</p><a href="#cotizar" data-cotizar>Cotizar respaldos</a></div></details>
+          <details class="desplegable" name="servicio" data-capa="capa-proteccion"><summary>Seguridad y monitoreo</summary><div class="suave"><p>Vigilamos el funcionamiento del sistema y protegemos sus accesos.</p><a href="#cotizar" data-cotizar>Cotizar seguridad</a></div></details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="claro bloque" style="overflow:clip">
+    <div class="ancho">
+      <h2 data-ver="sube">De tu necesidad a un sistema en marcha</h2>
+      <ol class="fases">
+        <li><h3>Análisis</h3><p class="suave">Entendemos cómo trabajas y qué hay que resolver.</p></li>
+        <li><h3>Diseño</h3><p class="suave">Definimos la solución antes de construirla.</p></li>
+        <li><h3>Desarrollo</h3><p class="suave">Programamos el sistema y lo probamos.</p></li>
+        <li><h3>Implementación</h3><p class="suave">Lo instalamos y lo dejamos listo para usar.</p></li>
+        <li><h3>Mantenimiento</h3><p class="suave">Seguimos a cargo cuando ya está funcionando.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="bloque" id="nosotros">
+    <div class="ancho nosotros">
+      <div class="hueco alto" data-ver="izquierda"><p><strong>Fotografía pendiente</strong>El equipo o su lugar de trabajo</p></div>
+      <div data-ver="derecha">
+        <h2>Quien lo desarrolla también lo administra</h2>
+        <p class="entrada suave">METALINE.DEV desarrolla y administra sistemas para empresas. Creamos productos propios y soluciones a medida, y seguimos a cargo de ellos después de entregarlos.</p>
+        <ul class="beneficios">
+          <li>Un mismo equipo para el sistema, el hosting y el soporte.</li>
+          <li>Planes según las funciones que necesita cada empresa.</li>
+          <li>Mantenimiento, soporte y actualizaciones después de la entrega.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="vino bloque cierre" id="contacto">
+    <div class="ancho">
+      <h2 data-ver="sube">Cuéntanos qué necesita tu empresa</h2>
+      <div class="acciones">
+        <a class="boton" href="#cotizar" data-cotizar>Solicitar cotización</a>
+        <a class="boton linea" href="producto.html#demostracion">Solicitar demostración</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="pie">
+  <div class="ancho">
+    <div><a class="marca" href="index.html">METALINE.DEV</a><p>Desarrollo y administración de sistemas.</p></div>
+    <div><h3>Empresa</h3><ul><li><a href="#nosotros">Nosotros</a></li><li><a href="#servicios">Servicios</a></li></ul></div>
+    <div><h3>Productos</h3><ul><li><a href="producto.html">Metaline Legal</a></li><li><a href="producto.html#planes">Planes</a></li></ul></div>
+    <div><h3>Contacto</h3><p>Teléfono, correo y redes pendientes.</p></div>
+  </div>
+</footer>
+
+<dialog id="cotizacion" class="claro" aria-labelledby="titulo-cotizacion">
+  <div class="dialogo-cabeza"><h2 id="titulo-cotizacion">Solicitar cotización</h2><button class="cerrar" type="button">Cerrar</button></div>
+  <form class="formulario" novalidate>
+    <div class="campo"><label for="c-nombre">Nombre</label><input id="c-nombre" name="nombre" autocomplete="name" required><p class="error"></p></div>
+    <div class="campo"><label for="c-empresa">Empresa</label><input id="c-empresa" name="empresa" autocomplete="organization" required><p class="error"></p></div>
+    <div class="campo"><label for="c-correo">Correo</label><input id="c-correo" name="correo" type="email" autocomplete="email" required><p class="error"></p></div>
+    <div class="campo"><label for="c-telefono">Teléfono</label><input id="c-telefono" name="telefono" type="tel" autocomplete="tel" required><p class="error"></p></div>
+    <div class="campo"><label for="c-tipo">Tipo de sistema</label><input id="c-tipo" name="tipo" required><p class="error"></p></div>
+    <div class="campo"><label for="c-presupuesto">Presupuesto estimado <span>(opcional)</span></label><input id="c-presupuesto" name="presupuesto"></div>
+    <div class="campo todo"><label for="c-proyecto">¿Qué debe resolver el sistema?</label><textarea id="c-proyecto" name="proyecto" required></textarea><p class="error"></p></div>
+    <div class="campo todo"><label for="c-extra">Información adicional <span>(opcional)</span></label><input id="c-extra" name="extra"></div>
+    <div class="todo"><button class="boton" type="submit">Solicitar cotización</button></div>
+  </form>
+</dialog>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Panel | METALINE.DEV</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+<aside class="lado">
+  <a class="marca" href="admin.html">METALINE.DEV</a>
+  <details class="nav-plegable" open>
+    <summary>Secciones</summary>
+    <nav aria-label="Panel">
+      <a href="#" aria-current="page">Dashboard</a>
+      <h2>Solicitudes</h2>
+      <a href="#">Consultas comerciales</a><a href="#">Demostraciones</a><a href="#">Cotizaciones</a>
+      <h2>Catálogo</h2>
+      <a href="#">Productos</a><a href="#">Categorías</a><a href="#">Funcionalidades</a><a href="#">Planes</a><a href="#">Servicios</a>
+      <h2>Contenido</h2>
+      <a href="#">Páginas</a><a href="#">Imágenes y archivos</a>
+      <h2>Administración</h2>
+      <a href="#">Usuarios</a><a href="#">Roles y permisos</a><a href="#">Configuración</a>
+    </nav>
+  </details>
+</aside>
+
+<main>
+  <header class="alto"><h1>Dashboard</h1><div><a class="boton secundario" href="index.html">Ver la web</a> <a class="boton" href="#">Registrar producto</a></div></header>
+
+  <section aria-labelledby="t-solicitudes">
+    <h2 id="t-solicitudes">Solicitudes por atender</h2>
+    <div class="bandejas">
+      <a href="#"><strong>0</strong>Consultas comerciales</a>
+      <a href="#"><strong>0</strong>Demostraciones</a>
+      <a href="#"><strong>0</strong>Cotizaciones</a>
+    </div>
+    <div class="vacio"><h3>Todavía no hay solicitudes</h3><p>Cuando alguien complete un formulario de la web, aparecerá aquí para que le des seguimiento.</p></div>
+  </section>
+
+  <section aria-labelledby="t-productos">
+    <h2 id="t-productos">Productos</h2>
+    <div class="rodillo" tabindex="0" role="region" aria-labelledby="t-productos">
+      <table>
+        <thead><tr><th scope="col">Producto</th><th scope="col">Funcionalidades</th><th scope="col">Planes</th><th scope="col">Estado</th><th scope="col">Acciones</th></tr></thead>
+        <tbody><tr><th scope="row">Metaline Legal</th><td>4</td><td>Sin planes</td><td><span class="estado">Borrador</span></td><td><a href="#">Editar</a> <a href="producto.html">Ver</a></td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="par">
+    <section aria-labelledby="t-contenido">
+      <h2 id="t-contenido">Contenido de la web</h2>
+      <dl><div><dt>Productos activos</dt><dd>0</dd></div><div><dt>Productos inactivos</dt><dd>1</dd></div><div><dt>Servicios publicados</dt><dd>9</dd></div><div><dt>Planes disponibles</dt><dd>0</dd></div></dl>
+    </section>
+    <section aria-labelledby="t-actividad">
+      <h2 id="t-actividad">Actividad reciente</h2>
+      <div class="vacio"><p>Aquí verás quién cambió qué, y cuándo.</p></div>
+    </section>
+  </div>
+  <p class="nota">Maqueta: los valores muestran cómo se vería el panel recién instalado.</p>
+</main>
+<script>
+  // En pantallas pequeñas la navegación empieza cerrada
+  if (matchMedia('(max-width: 860px)').matches) document.querySelector('.nav-plegable').open = false;
+</script>
+</body>
+</html>
